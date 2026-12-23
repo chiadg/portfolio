@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chiara De Giorgi — XR / Unity Developer · Gameplay &amp; UX</title>
+<meta name="description" content="Chiara De Giorgi is a Unity XR developer focused on gameplay and UX, with a published paper on VR. Selected XR projects, game jams and research." />
+<meta name="theme-color" content="#14120F" />
+<!-- The site has its own dark and light themes: no forced/automatic dark mode from the browser. -->
+<meta name="color-scheme" content="dark light" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Chiara De Giorgi" />
+<meta property="og:title" content="Chiara De Giorgi — XR / Unity Developer · Gameplay &amp; UX" />
+<meta property="og:description" content="Unity XR Developer focused on gameplay and UX, with a published paper on VR." />
+<meta property="og:image" content="og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Chiara De Giorgi, XR / Unity Developer, Gameplay and UX. A low-poly floating island with a small biplane." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chiara De Giorgi — XR / Unity Developer · Gameplay &amp; UX" />
+<meta name="twitter:description" content="Unity XR Developer focused on gameplay and UX, with a published paper on VR." />
+<meta name="twitter:image" content="og-image.png" />
+
+<link rel="preload" as="image" href="hero-poster.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}</script>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="tw-config.js"></script>
+<link rel="stylesheet" href="styles.css" />
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="projects.js"></script>
+<script src="i18n.js"></script>
+</head>
+<body class="bg-bg text-fg font-sans antialiased">
+  <div id="root"></div>
+  <noscript>
+    <p style="padding:6rem 1.5rem;font-family:Inter,system-ui,sans-serif">Chiara De Giorgi — XR / Unity Developer · Gameplay &amp; UX. This site needs JavaScript to display the projects.</p>
+  </noscript>
+  <script>
+    // three.js is NOT loaded here: scene.jsx loads it lazily, only when useful.
+    (async () => {
+      const files = ['common.jsx', 'islands.js', 'scene.jsx', 'flight.jsx', 'home.jsx'];
+      for (const f of files) {
+        const src = await (await fetch(f)).text();
+        const out = Babel.transform(src, { presets: ['react'] }).code;
+        const s = document.createElement('script');
+        s.textContent = out;
+        document.body.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>

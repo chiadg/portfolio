@@ -1,0 +1,83 @@
+/* Chiara De Giorgi — Portfolio
+   Warm graphite + dark yellow. Dark by default, light via toggle. */
+
+:root {
+  --bg: 20 18 15;          /* #14120F */
+  --surface: 30 27 23;     /* #1E1B17 */
+  --fg: 246 242 234;       /* #F6F2EA */
+  --accent: 245 187 0;     /* #F5BB00 */
+  --accent-text: 245 187 0;
+  color-scheme: dark;
+}
+html.light {
+  --bg: 247 244 238;       /* #F7F4EE */
+  --surface: 255 255 255;
+  --fg: 26 24 21;          /* #1A1815 */
+  --accent: 245 187 0;
+  --accent-text: 138 98 0; /* #8A6200, 5:1 on paper */
+  /* "light dark" (not just "light") so mobile browsers don't auto-darken the light theme. */
+  color-scheme: light dark;
+}
+
+/* The site ships its own dark theme. Some mobile browsers (Samsung Internet, forced dark
+   modes) recolour pages unless they see dark-mode styles: this rule keeps the same palette. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) { --bg: 20 18 15; --accent: 245 187 0; color-scheme: dark; }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html, body { background: rgb(var(--bg)); }
+body { font-family: 'Inter', system-ui, sans-serif; color: rgb(var(--fg)); }
+
+::selection { background: rgb(var(--accent)); color: #14120F; }
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-text));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ── About portrait: lock-screen depth effect (see Portrait in home.jsx) ── */
+.portrait { container-type: inline-size; isolation: isolate; }
+.portrait-glow {
+  position: absolute; inset: -30% -35% -10%; z-index: -1; pointer-events: none; scale: 0.8;
+  background: radial-gradient(closest-side at 50% 42%, rgb(var(--accent) / 0.30), rgb(var(--accent) / 0.10) 55%, transparent 100%);
+  transform: translate(calc(var(--mx) * -14px), calc(var(--my) * -10px));
+}
+.portrait-title {
+  position: absolute; left: 50%; margin: 0;
+  top: calc((0.80 - 0.695 * var(--p)) * 100%);
+  transform: translate(calc(-50% + var(--mx) * -16px), calc(-50% + var(--my) * -8px));
+  font-family: "Playfair Display", Georgia, serif; font-weight: 400;
+  font-size: 21cqw; line-height: 1; letter-spacing: -0.02em; white-space: nowrap;
+  color: rgb(var(--fg)); pointer-events: none;
+}
+.portrait-front {
+  opacity: clamp(0, (0.62 - var(--p)) / 0.17, 1);
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
+}
+/* Only the bottom is cut (rounded corners); the top of the photo is open on the page. */
+.portrait-clip { position: absolute; inset: 0; clip-path: inset(-40% 0 0 0 round 0 0 1rem 1rem); }
+.portrait-subject {
+  position: absolute; left: 0; top: 0; width: 100%; height: auto;
+  transform-origin: 50% 0;
+  transform: translate(calc(var(--mx) * 7px), calc(var(--my) * 5px + 9% + (1 - var(--p)) * 5%)) scale(1.04);
+}
+
+/* Glow behind cut-out gallery art (same look as the About portrait). */
+.gallery-glow {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(closest-side at 50% 55%, rgb(var(--accent) / 0.30), rgb(var(--accent) / 0.10) 55%, transparent 100%);
+}
